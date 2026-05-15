@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Chi Tiet San Pham</title>
+       <link rel="stylesheet" href="../css/style.css">
+    </head>
+
+    <body>
+        <nav class="nav">
+            <div class="nav-logo">
+                <h1>WEB BAN HANG</h1>
+            </div>
+            <div class="nav-menu">
+                <a class="nav-menu-link" href="index.html">Trang chu</a>
+                <a class="nav-menu-link" href="#">San pham</a>
+                <a class="nav-menu-link" href="#">Lien he</a>
+            </div>
+        </nav>
+
+        <div class="detail">
+            <div class="detail-trai">
+                <img id="anh-san-pham" class="detail-anh-chinh" src="">
+            </div>
+
+            <div class="detail-phai">
+                <h2 id="ten-san-pham" class="detail-ten">TEN SAN PHAM</h2>
+                
+                <p id="gia-san-pham" class="detail-gia">0 VND</p>
+                
+                <p class="detail-mota">
+                    Sản phẩm tươi ngon và không bị hư.
+                </p>
+
+                <div class="detail-mua">
+                    <button class="detail-nut-them">THEM VAO GIO</button>
+                    <button class="detail-nut-mua">MUA NGAY</button>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-khung">
+                <div class="footer-cot">
+                    <h3 class="footer-tieude">GIOI THIEU</h3>
+                    <p>Day la trang web thuc hanh lap trinh web voi giao dien hien dai va gon gang.</p>
+                </div>
+                <div class="footer-cot">
+                    <h3 class="footer-tieude">LIEN HE</h3>
+                    <p>Dia chi: Quan 9, TP Ho Chi Minh</p>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                <p>&copy; 2024 Web Ban Hang - Design by Student</p>
+            </div>
+        </footer>
+
+        <script>
+            const params = new URLSearchParams(window.location.search);
+            
+            const tenSanpham = params.get('ten');
+            const giaSanpham = params.get('gia');
+            const anhSanpham = params.get('anh');
+
+            if (tenSanpham) {
+                document.getElementById('ten-san-pham').innerText = tenSanpham;
+            }
+            if (giaSanpham) {
+                document.getElementById('gia-san-pham').innerText = giaSanpham;
+            }
+            if (anhSanpham) {
+                document.getElementById('anh-san-pham').src = anhSanpham;
+            }
+        </script>
+
+    </body>
+</html>
