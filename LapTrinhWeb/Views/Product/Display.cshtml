@@ -1,0 +1,60 @@
+﻿@model LapTrinhWeb.Models.Product
+
+<h2 class="mb-4">Product Details</h2>
+
+<div class="row">
+
+    <!-- Image -->
+    <div class="col-md-4">
+        <img src="@Model.ImageUrl"
+             class="img-fluid rounded border"
+             alt="Product Image" />
+    </div>
+
+    <!-- Info -->
+    <div class="col-md-8">
+
+        <h3>@Model.Name</h3>
+
+        <h4 class="text-success">
+            $@Model.Price
+        </h4>
+
+        <p>
+            @Model.Description
+        </p>
+
+        <hr />
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Back
+        </a>
+
+        <a asp-action="Update"
+           asp-route-id="@Model.Id"
+           class="btn btn-warning">
+            Edit
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Additional Images -->
+@if (Model.ImageUrls != null && Model.ImageUrls.Any())
+{
+    <hr />
+
+    <h5>More Images</h5>
+
+    <div class="d-flex gap-2 flex-wrap">
+
+        @foreach (var imageUrl in Model.ImageUrls)
+        {
+            <img src="@imageUrl"
+                 class="border rounded"
+                 style="width:120px; height:120px; object-fit:cover;" />
+        }
+
+    </div>
+}
