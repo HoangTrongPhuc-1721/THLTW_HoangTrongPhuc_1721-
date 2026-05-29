@@ -18,6 +18,10 @@ namespace LapTrinhWeb.Controllers
             return View();
         }
 
+        public IActionResult category()
+        {
+            return View();
+        }
         public IActionResult Privacy()
         {
             return View();

@@ -1,6 +1,6 @@
 ﻿@model LapTrinhWeb.Models.Product
 
-<h2 class="mb-4">Product Details</h2>
+<h2 class="mb-4">Chi tiết sản phẩm</h2>
 
 <div class="row">
 
@@ -27,13 +27,13 @@
         <hr />
 
         <a asp-action="Index" class="btn btn-secondary">
-            Back
+            Quay lại
         </a>
 
         <a asp-action="Update"
            asp-route-id="@Model.Id"
            class="btn btn-warning">
-            Edit
+            Chỉnh sửa
         </a>
 
     </div>
@@ -41,15 +41,15 @@
 </div>
 
 <!-- Additional Images -->
-@if (Model.ImageUrls != null && Model.ImageUrls.Any())
+@if (Model.ImageUrl != null && Model.ImageUrl.Any())
 {
     <hr />
 
-    <h5>More Images</h5>
+    <h5>Thêm ảnh</h5>
 
     <div class="d-flex gap-2 flex-wrap">
 
-        @foreach (var imageUrl in Model.ImageUrls)
+        @foreach (var imageUrl in Model.ImageUrl)
         {
             <img src="@imageUrl"
                  class="border rounded"
