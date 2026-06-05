@@ -2,6 +2,7 @@
 using LapTrinhWeb.Models; 
 using LapTrinhWeb.Repositories;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.AspNetCore.Authorization;
 namespace LapTrinhWeb.Controllers
 {
     public class ProductController : Controller
@@ -22,6 +23,7 @@ namespace LapTrinhWeb.Controllers
             return View(products);
         }
         // Hiển thị form thêm sản phẩm mới
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Add()
         {
             var categories = await _categoryRepository.GetAllAsync();
@@ -30,6 +32,7 @@ namespace LapTrinhWeb.Controllers
         }
         // Xử lý thêm sản phẩm mới
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Add(Product product, IFormFile
         imageUrl)
         {
@@ -38,9 +41,7 @@ namespace LapTrinhWeb.Controllers
                 if (imageUrl != null)
                 {
                     // Lưu hình ảnh đại diện tham khảo bài 02 hàm SaveImage
-
                     product.ImageUrl = await SaveImage(imageUrl);
-
                 }
                 await _productRepository.AddAsync(product);
                 return RedirectToAction(nameof(Index));
@@ -51,6 +52,7 @@ namespace LapTrinhWeb.Controllers
             return View(product);
         }
         // Viết thêm hàm SaveImage (tham khảo bài 02)
+        [Authorize(Roles = "Admin")]
         private async Task<string> SaveImage(IFormFile image)
         {
             //Thay đổi đường dẫn theo cấu hình của bạn
@@ -72,6 +74,7 @@ namespace LapTrinhWeb.Controllers
             return View(product);
         }
         // Hiển thị form cập nhật sản phẩm
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Update(int id)
         {
             var product = await _productRepository.GetByIdAsync(id);
@@ -86,6 +89,7 @@ namespace LapTrinhWeb.Controllers
         }
         // Xử lý cập nhật sản phẩm
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Update(int id, Product product,
         IFormFile imageUrl)
         {
@@ -105,9 +109,7 @@ namespace LapTrinhWeb.Controllers
                 else
                 {
                     // Lưu hình ảnh mới
-
                     product.ImageUrl = await SaveImage(imageUrl);
-
                 }
 
                 
@@ -125,6 +127,7 @@ namespace LapTrinhWeb.Controllers
             return View(product);
         }
         // Hiển thị form xác nhận xóa sản phẩm
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             var product = await _productRepository.GetByIdAsync(id);
@@ -135,6 +138,7 @@ namespace LapTrinhWeb.Controllers
             return View(product);
         }
         // Xử lý xóa sản phẩm
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("DeleteConfirmed")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {

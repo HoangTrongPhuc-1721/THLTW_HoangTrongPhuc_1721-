@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="text-center mb-5">
+    <h1 class="display-4">Bảng Điều Khiển Của Admin</h1>
+    <p>Chào mừng sếp đã quay lại.</p>
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+</div>
+
+<div class="row">
+    <!-- Cột 1: Category -->
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Quản lý Danh mục</h5>
+                <p class="card-text text-muted">Thêm, sửa, xóa các danh mục sản phẩm.</p>
+                <a asp-controller="Category" asp-action="Index" class="btn btn-primary">Đi tới Category</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cột 2: Sản phẩm -->
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">Quản lý Sản phẩm</h5>
+                <p class="card-text text-muted">Thêm mới, cập nhật kho hàng.</p>
+                <!-- Trỏ thẳng vào trang Index của Product (nơi có nút Thêm Sản phẩm) -->
+                <a asp-controller="Product" asp-action="Index" class="btn btn-success">Đi tới Kho hàng</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cột 3: Đổi Banner -->
+    <div class="col-md-4 mb-3">
+        <div class="card shadow-sm border-warning">
+            <div class="card-body">
+                <h5 class="card-title">Thay đổi Banner</h5>
+                <p class="card-text text-muted">Chọn ảnh mới để thay thế banner trang chủ.</p>
+                <form asp-controller="Dashboard" asp-action="UploadBanner" method="post" enctype="multipart/form-data">
+                    <input type="file" name="bannerFile" class="form-control mb-2" accept="image/*" required />
+                    <button type="submit" class="btn btn-warning w-100">Cập nhật Banner</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

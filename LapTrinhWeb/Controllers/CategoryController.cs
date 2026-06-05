@@ -1,19 +1,22 @@
 ﻿using LapTrinhWeb.Models;
 using LapTrinhWeb.Repositories;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Threading.Tasks;
 
 namespace LapTrinhWeb.Controllers
 {
+
+    //[Authorize(Roles = "Admin")]
     public class CategoryController : Controller
     {
         private readonly ICategoryRepository _categoryRepository;
-
+        
         public CategoryController(ICategoryRepository categoryRepository)
         {
             _categoryRepository = categoryRepository;
         }
-
+        [Authorize(Roles = "Admin")]
         public IActionResult Add()
         {
             return View();

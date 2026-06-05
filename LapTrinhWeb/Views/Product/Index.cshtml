@@ -5,19 +5,22 @@
 }
 
 <div class="banner">
-    <img class="banner-anh" src="./images/banner.png">
+    <img class="banner-anh" src="~/images/banner.jpg" asp-append-version="true" alt="Banner">
     <div class="banner-text">
         <h2>CHÀO MỪNG ĐẾN VỚI CỬA HÀNG</h2>
         <p>Trải nghiệm mua sản phẩm hiện đại và chất lượng</p>
     </div>
 </div>
 
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h2 class="text-uppercase fw-bold text-primary">Các chức năng</h2>
-    <a asp-action="Add" class="btn btn-success shadow-sm">
-        <i class="bi bi-plus-circle"></i> Thêm sản phẩm
-    </a>
-</div>
+@if (User.IsInRole("Admin"))
+{
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="text-uppercase fw-bold text-primary">Các chức năng</h2>
+        <a asp-action="Add" class="btn btn-success shadow-sm">
+            <i class="bi bi-plus-circle"></i> Thêm sản phẩm
+        </a>
+    </div>
+}
 
 <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
     @foreach (var product in Model)
@@ -44,21 +47,23 @@
                            class="btn btn-outline-primary btn-sm w-50 me-1">
                             Chi tiết
                         </a>
-
-                        <div class="w-50 d-flex justify-content-end">
-                            <a asp-action="Update"
-                               asp-route-id="@product.Id"
-                               class="btn btn-warning btn-sm text-white me-1"
-                               title="Edit">
-                                Sửa
-                            </a>
-                            <a asp-action="Delete"
-                               asp-route-id="@product.Id"
-                               class="btn btn-danger btn-sm"
-                               title="Delete">
-                                Xoá
-                            </a>
-                        </div>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <div class="w-50 d-flex justify-content-end">
+                                <a asp-action="Update"
+                                   asp-route-id="@product.Id"
+                                   class="btn btn-warning btn-sm text-white me-1"
+                                   title="Edit">
+                                    Sửa
+                                </a>
+                                <a asp-action="Delete"
+                                   asp-route-id="@product.Id"
+                                   class="btn btn-danger btn-sm"
+                                   title="Delete">
+                                    Xoá
+                                </a>
+                            </div>
+                        }
                     </div>
                 </div>
 

@@ -30,11 +30,14 @@
             Quay lại
         </a>
 
-        <a asp-action="Update"
-           asp-route-id="@Model.Id"
-           class="btn btn-warning">
-            Chỉnh sửa
-        </a>
+        @if(User.IsInRole("Admin"))
+        {
+            <a asp-action="Update"
+               asp-route-id="@Model.Id"
+               class="btn btn-warning">
+                Chỉnh sửa
+            </a>
+        }
 
     </div>
 
