@@ -8,7 +8,12 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ApplicationDbContext>(options => options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 // Add services to the container.
 
-builder.Services.AddIdentity<IdentityUser, IdentityRole>().AddDefaultTokenProviders().AddDefaultUI().AddEntityFrameworkStores<ApplicationDbContext>();
+builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = false)
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<ApplicationDbContext>();
+
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession();
 
 builder.Services.AddRazorPages();
 builder.Services.AddControllersWithViews();
@@ -28,6 +33,8 @@ if (!app.Environment.IsDevelopment())
 }
 app.UseHttpsRedirection();
 
+app.UseSession();
+
 app.UseStaticFiles();
 
 app.UseRouting();
@@ -38,6 +45,7 @@ app.UseStaticFiles(); // Cho phép ứng dụng phục vụ các tệp tĩnh t�
 
 app.UseAuthorization();
 
+app.UseAuthentication();
 
 app.MapControllerRoute(
     name: "default",

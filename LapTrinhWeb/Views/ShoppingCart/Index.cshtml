@@ -1,0 +1,59 @@
+﻿@model LapTrinhWeb.Models.ShoppingCart
+
+@{
+    ViewData["Title"] = "Giỏ hàng của bạn";
+}
+
+<div class="container mt-4">
+    <h2>🛒 Giỏ hàng của bạn</h2>
+
+    @if (Model.Items.Count == 0)
+    {
+        <div class="alert alert-info mt-4">
+            Giỏ hàng của bạn đang trống. <a asp-controller="Product" asp-action="Index">Quay lại mua sắm ngay!</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive mt-4">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Tên sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Số lượng</th>
+                        <th>Thành tiền</th>
+                        <th class="text-center">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>@item.Name</td>
+                            <td>@item.Price.ToString("#,##0") đ</td>
+                            <td>@item.Quantity</td>
+                            <td class="fw-bold text-danger">
+                                @((item.Price * item.Quantity).ToString("#,##0")) đ
+                            </td>
+                            <td class="text-center">
+                                <a asp-controller="ShoppingCart" asp-action="RemoveFromCart" asp-route-productId="@item.ProductId" class="btn btn-outline-danger btn-sm">
+                                    Xoá
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mt-3">
+            <a asp-controller="Product" asp-action="Index" class="btn btn-secondary">Tiếp tục mua sắm</a>
+            <h4>Tổng cộng: <span class="text-danger fw-bold">@Model.Items.Sum(i => i.Price * i.Quantity).ToString("#,##0") đ</span></h4>
+        </div>
+
+        <div class="d-flex justify-content-end mt-3">
+            <a href="#" class="btn btn-primary btn-lg">Thanh toán ngay</a>
+        </div>
+    }
+</div>
