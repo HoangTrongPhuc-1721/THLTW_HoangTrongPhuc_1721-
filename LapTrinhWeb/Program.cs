@@ -33,19 +33,17 @@ if (!app.Environment.IsDevelopment())
 }
 app.UseHttpsRedirection();
 
-app.UseSession();
-
 app.UseStaticFiles();
 
 app.UseRouting();
 
-app.MapRazorPages();
+app.UseSession();
 
-app.UseStaticFiles(); // Cho phép ứng dụng phục vụ các tệp tĩnh từ thư mục wwwroot
+app.UseAuthentication();
 
 app.UseAuthorization();
 
-app.UseAuthentication();
+app.MapRazorPages();
 
 app.MapControllerRoute(
     name: "default",
